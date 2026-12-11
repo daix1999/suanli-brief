@@ -1,0 +1,811 @@
+{
+ "schema_version": "1.0",
+ "skill_version": "1.0.0",
+ "updated": "2026-12-10T11:05+08:00",
+ "probe_note": "所有端点于 2026-12-10 实测：HTTP 状态 + 内容层校验（能解析出 <rss>/<feed>/JSON，且排除人机校验页）。122 个端点探测，去重后 110 个候选。",
+ "fields": {
+  "id": "唯一标识",
+  "tier": "rss=可直连订阅 | html=需解析列表页 | search=无直连，仅站内检索/Agent 补",
+  "cat": "hw | server | ai | policy | market",
+  "encoding": "解码用；C114 为 gb18030，其余 utf-8",
+  "has_pubdate": "false 时无法做时间窗口过滤，需按 date_from_url 或人工核时",
+  "date_from_url": "true 时从链接中的 /YYYY/MM/DD/ 取日期",
+  "weight": "同分时的排序权重，1.0 为基准",
+  "sub": "可选。hw: 综合|整机|部件|外设|价格 ；market: channel(渠道商业)|quote(行情)|discuss(讨论)。表示该源的主要倾向，条目级可在后续阶段覆盖。"
+ },
+ "rss": [
+  {
+   "id": "ithome",
+   "name": "IT之家",
+   "lang": "zh",
+   "cat": "hw",
+   "weight": 1.4,
+   "url": "https://www.ithome.com/rss/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "综合"
+  },
+  {
+   "id": "mydrivers",
+   "name": "快科技（驱动之家）",
+   "lang": "zh",
+   "cat": "hw",
+   "weight": 1.3,
+   "url": "https://rss.mydrivers.com/rss.aspx?Tid=1",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "综合"
+  },
+  {
+   "id": "expreview",
+   "name": "超能网",
+   "lang": "zh",
+   "cat": "hw",
+   "weight": 1.3,
+   "url": "https://www.expreview.com/feed",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "部件"
+  },
+  {
+   "id": "evolife",
+   "name": "爱活网",
+   "lang": "zh",
+   "cat": "hw",
+   "weight": 1.0,
+   "url": "https://www.evolife.cn/feed",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "综合"
+  },
+  {
+   "id": "smzdm",
+   "name": "什么值得买（原创）",
+   "lang": "zh",
+   "cat": "hw",
+   "weight": 0.8,
+   "url": "https://post.smzdm.com/feed/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "综合"
+  },
+  {
+   "id": "eettaiwan",
+   "name": "電子工程專輯（台灣）",
+   "lang": "zh",
+   "cat": "hw",
+   "weight": 1.1,
+   "url": "https://www.eettaiwan.com/feed/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "部件"
+  },
+  {
+   "id": "dostor",
+   "name": "存储在线",
+   "lang": "zh",
+   "cat": "server",
+   "weight": 1.4,
+   "cadence": "2-3d",
+   "url": "https://www.dostor.com/rss",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "tomshardware",
+   "name": "Tom's Hardware",
+   "lang": "en",
+   "cat": "hw",
+   "weight": 1.2,
+   "url": "https://www.tomshardware.com/feeds/all",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "部件"
+  },
+  {
+   "id": "techpowerup",
+   "name": "TechPowerUp",
+   "lang": "en",
+   "cat": "hw",
+   "weight": 1.1,
+   "url": "https://www.techpowerup.com/rss/news",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "部件"
+  },
+  {
+   "id": "kitguru",
+   "name": "KitGuru",
+   "lang": "en",
+   "cat": "hw",
+   "weight": 1.0,
+   "url": "https://www.kitguru.net/feed/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "部件"
+  },
+  {
+   "id": "dramexchange",
+   "name": "DRAMeXchange",
+   "lang": "en",
+   "cat": "hw",
+   "weight": 1.5,
+   "url": "https://www.dramexchange.com/rss",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "价格"
+  },
+  {
+   "id": "eetimes",
+   "name": "EE Times",
+   "lang": "en",
+   "cat": "hw",
+   "weight": 1.1,
+   "url": "https://www.eetimes.com/feed/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "部件"
+  },
+  {
+   "id": "eenewseurope",
+   "name": "eeNews Europe",
+   "lang": "en",
+   "cat": "hw",
+   "weight": 1.0,
+   "url": "https://www.eenewseurope.com/feed/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "部件"
+  },
+  {
+   "id": "computerworld",
+   "name": "Computerworld",
+   "lang": "en",
+   "cat": "hw",
+   "weight": 0.9,
+   "url": "https://www.computerworld.com/feed",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "整机"
+  },
+  {
+   "id": "servethehome",
+   "name": "ServeTheHome",
+   "lang": "en",
+   "cat": "server",
+   "weight": 1.4,
+   "url": "https://www.servethehome.com/feed/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "lightreading",
+   "name": "Light Reading",
+   "lang": "en",
+   "cat": "server",
+   "weight": 1.2,
+   "url": "https://www.lightreading.com/rss.xml",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "semiengineering",
+   "name": "Semiconductor Engineering",
+   "lang": "en",
+   "cat": "server",
+   "weight": 1.1,
+   "url": "https://semiengineering.com/feed/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "storagereview",
+   "name": "StorageReview",
+   "lang": "en",
+   "cat": "server",
+   "weight": 1.0,
+   "url": "https://www.storagereview.com/feed/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "ieee_spectrum",
+   "name": "IEEE Spectrum",
+   "lang": "en",
+   "cat": "server",
+   "weight": 1.1,
+   "url": "https://spectrum.ieee.org/feeds/feed.rss",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "fiercenetwork",
+   "name": "FierceNetwork",
+   "lang": "en",
+   "cat": "server",
+   "weight": 1.1,
+   "url": "https://www.fierce-network.com/rss/xml",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "telecomlead",
+   "name": "TelecomLead",
+   "lang": "en",
+   "cat": "server",
+   "weight": 0.9,
+   "url": "https://www.telecomlead.com/feed",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "c114_17",
+   "name": "C114 国际资讯",
+   "lang": "zh",
+   "cat": "server",
+   "weight": 1.3,
+   "url": "http://www.c114.com.cn/rss/rss_news_17.xml",
+   "encoding": "gb18030",
+   "has_pubdate": false,
+   "date_from_url": false
+  },
+  {
+   "id": "c114_18",
+   "name": "C114 设备商",
+   "lang": "zh",
+   "cat": "server",
+   "weight": 1.3,
+   "url": "http://www.c114.com.cn/rss/rss_news_18.xml",
+   "encoding": "gb18030",
+   "has_pubdate": false,
+   "date_from_url": false
+  },
+  {
+   "id": "c114_21",
+   "name": "C114 电信运营商",
+   "lang": "zh",
+   "cat": "server",
+   "weight": 1.5,
+   "url": "http://www.c114.com.cn/rss/rss_news_21.xml",
+   "encoding": "gb18030",
+   "has_pubdate": false,
+   "date_from_url": false
+  },
+  {
+   "id": "c114_27",
+   "name": "C114 IT资讯",
+   "lang": "zh",
+   "cat": "server",
+   "weight": 1.2,
+   "url": "http://www.c114.com.cn/rss/rss_news_27.xml",
+   "encoding": "gb18030",
+   "has_pubdate": false,
+   "date_from_url": false
+  },
+  {
+   "id": "c114_38",
+   "name": "C114 市场数据",
+   "lang": "zh",
+   "cat": "server",
+   "weight": 1.3,
+   "url": "http://www.c114.com.cn/rss/rss_news_38.xml",
+   "encoding": "gb18030",
+   "has_pubdate": false,
+   "date_from_url": false
+  },
+  {
+   "id": "qbitai",
+   "name": "量子位",
+   "lang": "zh",
+   "cat": "ai",
+   "weight": 1.3,
+   "url": "https://www.qbitai.com/feed",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "leiphone",
+   "name": "雷峰网",
+   "lang": "zh",
+   "cat": "ai",
+   "weight": 1.2,
+   "url": "https://www.leiphone.com/feed",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "36kr",
+   "name": "36氪",
+   "lang": "zh",
+   "cat": "ai",
+   "weight": 1.2,
+   "url": "https://www.36kr.com/feed",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "tmtpost",
+   "name": "钛媒体",
+   "lang": "zh",
+   "cat": "ai",
+   "weight": 1.0,
+   "url": "https://www.tmtpost.com/feed",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "geekpark",
+   "name": "极客公园",
+   "lang": "zh",
+   "cat": "ai",
+   "weight": 1.0,
+   "url": "https://www.geekpark.net/rss",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "sspai",
+   "name": "少数派",
+   "lang": "zh",
+   "cat": "ai",
+   "weight": 0.9,
+   "url": "https://sspai.com/feed",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "ifanr",
+   "name": "爱范儿",
+   "lang": "zh",
+   "cat": "ai",
+   "weight": 1.0,
+   "url": "https://www.ifanr.com/feed",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "ithome_tw",
+   "name": "iThome 新聞（台灣）",
+   "lang": "zh",
+   "cat": "ai",
+   "weight": 0.9,
+   "url": "https://www.ithome.com.tw/rss",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "techcrunch",
+   "name": "TechCrunch",
+   "lang": "en",
+   "cat": "ai",
+   "weight": 1.2,
+   "url": "https://techcrunch.com/feed/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "theverge",
+   "name": "The Verge",
+   "lang": "en",
+   "cat": "ai",
+   "weight": 1.2,
+   "url": "https://www.theverge.com/rss/index.xml",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "arstechnica",
+   "name": "Ars Technica",
+   "lang": "en",
+   "cat": "ai",
+   "weight": 1.1,
+   "url": "https://feeds.arstechnica.com/arstechnica/index",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "zdnet",
+   "name": "ZDNet",
+   "lang": "en",
+   "cat": "ai",
+   "weight": 0.9,
+   "url": "https://www.zdnet.com/news/rss.xml",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "chinanews",
+   "name": "中国新闻网（即时）",
+   "lang": "zh",
+   "cat": "policy",
+   "weight": 1.3,
+   "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false
+  },
+  {
+   "id": "channelinsider",
+   "name": "ChannelInsider（渠道）",
+   "lang": "en",
+   "cat": "market",
+   "weight": 1.2,
+   "url": "https://www.channelinsider.com/rss/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "channel"
+  },
+  {
+   "id": "channele2e",
+   "name": "ChannelE2E（渠道/MSP）",
+   "lang": "en",
+   "cat": "market",
+   "weight": 1.2,
+   "cadence": "2-4d",
+   "url": "https://www.channele2e.com/feed/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "channel"
+  },
+  {
+   "id": "marketwatch",
+   "name": "MarketWatch Top Stories",
+   "lang": "en",
+   "cat": "market",
+   "weight": 1.0,
+   "url": "https://feeds.marketwatch.com/marketwatch/topstories/",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "quote"
+  },
+  {
+   "id": "cnbc",
+   "name": "CNBC Top News",
+   "lang": "en",
+   "cat": "market",
+   "weight": 1.0,
+   "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "quote"
+  },
+  {
+   "id": "seekingalpha",
+   "name": "Seeking Alpha Market Currents",
+   "lang": "en",
+   "cat": "market",
+   "weight": 0.8,
+   "url": "https://seekingalpha.com/market_currents.xml",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "quote"
+  },
+  {
+   "id": "xueqiu",
+   "name": "雪球（今日话题）",
+   "lang": "zh",
+   "cat": "market",
+   "weight": 0.7,
+   "url": "https://xueqiu.com/hots/topic/rss",
+   "encoding": "utf-8",
+   "has_pubdate": true,
+   "date_from_url": false,
+   "sub": "discuss"
+  }
+ ],
+ "html": [
+  {
+   "id": "trendforce",
+   "name": "TrendForce 集邦",
+   "lang": "en",
+   "cat": "hw",
+   "weight": 1.6,
+   "list_url": "https://www.trendforce.com/news/",
+   "item_pattern": "https://www\\.trendforce\\.com/news/\\d{4}/\\d{2}/\\d{2}/[a-z0-9\\-]+/",
+   "date_from_url": true,
+   "note": "RSS(/news/feed/) 存在但停更于 2026-07-01，改用列表页；链接自带 /YYYY/MM/DD/ 可直接取日期",
+   "sub": "价格"
+  }
+ ],
+ "search_only": [
+  {
+   "id": "datacenterdynamics",
+   "name": "DataCenterDynamics",
+   "cat": "server",
+   "reason": "403 永久封锁：3 端点 × 3 套请求头（含 Referer、Sec-Fetch-Site）全部 403，拦在 IP/ASN 或 JS 挑战层，非 header 问题",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "cls",
+   "name": "财联社",
+   "cat": "market",
+   "reason": "无 RSS；/telegraph 为 JS 渲染，__NEXT_DATA__ 中 initialState 仅含 chooseNav，无电报数据；nodeapi 端点 404",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "customs",
+   "name": "海关总署",
+   "cat": "policy",
+   "reason": "无 RSS（/rss.xml 404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "miit",
+   "name": "工信部",
+   "cat": "policy",
+   "reason": "无 RSS（404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "stats",
+   "name": "国家统计局",
+   "cat": "policy",
+   "reason": "无 RSS（404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "gov_cn",
+   "name": "中国政府网",
+   "cat": "policy",
+   "reason": "无 RSS（/rss/ 404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "cww",
+   "name": "通信世界网",
+   "cat": "server",
+   "reason": "无 RSS（/rss 与 /rss.xml 均 404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "ccidcom",
+   "name": "通信产业网",
+   "cat": "server",
+   "reason": "403",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "jiqizhixin",
+   "name": "机器之心",
+   "cat": "ai",
+   "reason": "/rss 返回 HTML 页面，无有效订阅源",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "zhidx",
+   "name": "智东西",
+   "cat": "ai",
+   "reason": "/feed 返回 500",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "videocardz",
+   "name": "VideoCardz",
+   "cat": "hw",
+   "reason": "403",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "digitimes",
+   "name": "DigiTimes",
+   "cat": "hw",
+   "reason": "403",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "eastmoney",
+   "name": "东方财富",
+   "cat": "market",
+   "reason": "无 RSS",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "stcn",
+   "name": "证券时报",
+   "cat": "market",
+   "reason": "无 RSS（404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "yicai",
+   "name": "第一财经",
+   "cat": "market",
+   "reason": "无 RSS（404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "jiemian",
+   "name": "界面新闻",
+   "cat": "market",
+   "reason": "无 RSS（404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "caixin",
+   "name": "财新",
+   "cat": "market",
+   "reason": "/rss/all.xml 返回 HTML 页面，非订阅源",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "cnstock",
+   "name": "中国证券网",
+   "cat": "market",
+   "reason": "rss.cnstock.com 返回 502",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "hexun",
+   "name": "和讯",
+   "cat": "market",
+   "reason": "rss.hexun.com 无法连接",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "jin10",
+   "name": "金十数据",
+   "cat": "market",
+   "reason": "无 RSS（404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "gelonghui",
+   "name": "格隆汇",
+   "cat": "market",
+   "reason": "无 RSS（404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "zhitongcaijing",
+   "name": "智通财经",
+   "cat": "market",
+   "reason": "无 RSS（500/404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "ftchinese",
+   "name": "FT 中文网",
+   "cat": "market",
+   "reason": "URLError，连接被拒",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "nbd",
+   "name": "每日经济新闻",
+   "cat": "market",
+   "reason": "无 RSS（404）",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "investing_com",
+   "name": "Investing.com",
+   "cat": "market",
+   "reason": "403",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "yahoo_finance",
+   "name": "Yahoo Finance",
+   "cat": "market",
+   "reason": "403",
+   "probed": "2026-12-10"
+  },
+  {
+   "id": "counterpoint",
+   "name": "Counterpoint Research",
+   "cat": "market",
+   "reason": "无 RSS（404）",
+   "probed": "2026-12-10"
+  }
+ ],
+ "note_market": "国内财经 RSS 生态基本消亡：财新/第一财经/界面/每经/证券时报/格隆汇/智通/金十/和讯/中证网/东方财富/每日经济新闻 全部实测不可用。market 现由 3 个 sub 支撑：channel（ChannelInsider、ChannelE2E，渠道/MSP 商业）、quote（MarketWatch、CNBC、Seeking Alpha，美股行情）、discuss（雪球）。sub=quote 的量仍不足以覆盖国内 A 股板块与财联社电报，这部分继续走检索通道。",
+ "paused": [
+  {
+   "id": "wsj_wsjd",
+   "name": "WSJ 科技（RSSWSJD）",
+   "reason": "死源：最新条目 2025-01-27，停更约 2 年"
+  },
+  {
+   "id": "eastmoney_partener",
+   "name": "东方财富（合作伙伴资讯）",
+   "reason": "可解析但条目无 pubDate，无法时间过滤"
+  },
+  {
+   "id": "sina_tech",
+   "name": "新浪科技",
+   "reason": "死源：最新条目 2018-09-23，停更 8 年"
+  },
+  {
+   "id": "people_finance",
+   "name": "人民网财经",
+   "reason": "死源：最新条目 2025-06-05，停更约 18 个月"
+  },
+  {
+   "id": "sina_fin",
+   "name": "新浪财经",
+   "reason": "不可用：条目无 pubDate，仅频道级时间戳停留在 2008 年，无法做时间过滤"
+  },
+  {
+   "id": "techradar",
+   "name": "TechRadar",
+   "reason": "可解析但条目无发布时间"
+  },
+  {
+   "id": "c114_489",
+   "name": "C114 要闻精选",
+   "reason": "频道停更：首条为多年前内容（中国移动联姻 YunOS）"
+  },
+  {
+   "id": "c114_518",
+   "name": "C114 行业政策",
+   "reason": "频道停更：首条为多年前的广电总局知识产权文件"
+  },
+  {
+   "id": "c114_522",
+   "name": "C114 标准条例",
+   "reason": "频道停更：首条为 IEEE 802.11ac 制定期间内容"
+  },
+  {
+   "id": "c114_549",
+   "name": "C114 通信民生",
+   "reason": "内容偏民生，与硬件/服务器主线相关度低"
+  },
+  {
+   "id": "c114_162",
+   "name": "C114 行业分析",
+   "reason": "feed 返回 0 条样本，判定为空频道"
+  }
+ ],
+ "sub_legend": {
+  "hw": {
+   "综合": "多品类混发",
+   "整机": "台式/笔电/工作站整机",
+   "部件": "CPU/主板/显卡/内存/SSD/电源/散热",
+   "外设": "显示器/键鼠/耗材/线缆",
+   "价格": "报价与价格数据"
+  },
+  "market": {
+   "channel": "渠道/MSP/分销商业新闻",
+   "quote": "行情与市场数据",
+   "discuss": "社区讨论与观点"
+  }
+ }
+}
